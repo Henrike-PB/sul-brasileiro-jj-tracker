@@ -1,6 +1,6 @@
-import os
 import requests
 from bs4 import BeautifulSoup
+
 
 class SulBrasileiroCollector:
     BASE_URL = "https://www.ibjjfdb.com/ChampionshipResults/{id}/PublicResults?lang=pt-BR"
@@ -11,10 +11,13 @@ class SulBrasileiroCollector:
         self.url = self.BASE_URL.format(id=championship_id)
         self.html = None   #aqui ainda não buscou nada
 
+
     def buscar_html(self):
         response = requests.get(self.url)
+        response.raise_for_status()
         self.html = response.text
         return self.html
+    
 
     def parsear_ranking_academias(self):
         academy = []
@@ -30,6 +33,7 @@ class SulBrasileiroCollector:
                 'points': points.get_text(strip=True)
             })
         return academy
+    
 
     def parsear_resultados_atletas(self):
         soup = BeautifulSoup(self.html, 'html.parser')
@@ -57,6 +61,7 @@ class SulBrasileiroCollector:
                     'academia': academia
                 })
         return resultados
+    
 
     def coletar(self):
         self.buscar_html()
@@ -67,22 +72,10 @@ class SulBrasileiroCollector:
             'atletas': self.parsear_resultados_atletas(),
         }
 
-# coletor = SulBrasileiroCollector(championship_id=2377, ano=2024)
-# coletor.buscar_html()
-# print(coletor.html[:200])
-# print(coletor.ano)
 
-
-# academias = coletor.parsear_ranking_academias()
-# print(len(academias))
-# print(academias[:3])
-
-# atletas = coletor.parsear_resultados_atletas()
-# print(len(atletas))
-# print(atletas[:3])
-
-coletor2024 = SulBrasileiroCollector(championship_id=2377, ano=2024)
-dados = coletor2024.coletar()
-print(dados['ano'])
-print(len(dados['academias']))
-print(len(dados['atletas']))
+if __name__ == "__main__":
+    coletor2024 = SulBrasileiroCollector(championship_id=2377, ano=2024)
+    dados = coletor2024.coletar()
+    print(dados['ano'])
+    print(len(dados['academias']))
+    print(len(dados['atletas']))
