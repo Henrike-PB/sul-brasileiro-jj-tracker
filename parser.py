@@ -4,6 +4,7 @@ import time
 
 import requests
 from bs4 import BeautifulSoup
+import pandas as pd
 
 CAMINHO_CAMPEONATOS = Path(__file__).parent / "config" / "campeonatos.json"
 
@@ -77,18 +78,31 @@ class SulBrasileiroCollector:
 
 if __name__ == "__main__":
     campeonatos = carregar_campeonatos()
-    anos_teste = [2012, 2016]
+
+    todas_academias = []
+    todos_atletas = []
 
     for ano, champ_id in campeonatos.items():
-        if ano not in anos_teste:
-            continue # aqui para testar alguns anos específicos, você pode adicionar ou remover anos da lista anos_teste
-
+        
         try:
             coletor = SulBrasileiroCollector(championship_id=champ_id, ano=ano)
             dados = coletor.coletar()
+
+            for academia in dados['academias']:
+                academia['ano'] = ano
+                todas_academias.append(academia)
+
+            for atleta in dados['atletas']:
+                atleta['ano'] = ano
+                todos_atletas.append(atleta)
+
             print(f"Ano: {dados['ano']}, Academias: {len(dados['academias'])}, Atletas: {len(dados['atletas'])}")
         except Exception as erro:
             print(f"{ano}: FALHOU -> {type(erro).__name__}: {erro}")
 
         time.sleep(2)  # Adiciona um pequeno atraso entre as requisições para evitar sobrecarga no servidor
 
+        
+    pd.DataFrame(todas_academias).to_parquet("data/academias", partition_cols=["ano"])
+    pd.DataFrame(todos_atletas).to_parquet("data/atletas", partition_cols=["ano"])
+    print(f"Salvo: {len(todas_academias)} academias, {len(todos_atletas)} atletas")
