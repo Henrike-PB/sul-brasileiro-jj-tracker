@@ -1,9 +1,21 @@
+import json
+from pathlib import Path
+import time
+
 import requests
 from bs4 import BeautifulSoup
 
+CAMINHO_CAMPEONATOS = Path(__file__).parent / "config" / "campeonatos.json"
+
+
+def carregar_campeonatos(caminho=CAMINHO_CAMPEONATOS):
+    with open(caminho, encoding="utf-8") as f:
+        dados = json.load(f)
+    return {int(ano): champ_id for ano, champ_id in dados.items()}
+
 
 class SulBrasileiroCollector:
-    BASE_URL = "https://www.ibjjfdb.com/ChampionshipResults/{id}/PublicResults?lang=pt-BR"
+    BASE_URL = "https://cbjj.com.br/events/{id}/results"
 
     def __init__(self, championship_id, ano):
         self.championship_id = championship_id
@@ -13,55 +25,45 @@ class SulBrasileiroCollector:
 
 
     def buscar_html(self):
-        response = requests.get(self.url)
+        response = requests.get(self.url, timeout=30)
         response.raise_for_status()
         self.html = response.text
         return self.html
     
 
     def parsear_ranking_academias(self):
-        academy = []
+        academias = []
         soup = BeautifulSoup(self.html, 'html.parser')
-        items = soup.find_all('div', class_='list-item')
-        for item in items:
-            position = item.find('div', class_='position')
-            name = item.find('div', class_='name')
-            points = item.find('div', class_='points')
-            academy.append({
-                'position': position.get_text(strip=True),
-                'name': name.get_text(strip=True),
-                'points': points.get_text(strip=True)
+        primeira_secao = soup.find('h3', class_='category')   # find (singular) = só a primeira
+        tabela = primeira_secao.find_next_sibling('table')
+
+        for linha in tabela.find('tbody').find_all('tr'):
+            academias.append({
+                'position': linha.find('td', class_='place').get_text(strip=True),
+                'name': linha.find('td', class_='name').get_text(strip=True),
+                'points': linha.find('td', class_='points').get_text(strip=True),
             })
-        return academy
+        return academias
     
 
     def parsear_resultados_atletas(self):
-        soup = BeautifulSoup(self.html, 'html.parser')
-        container = soup.find('div', class_='col-athlete')
-
         resultados = []
+        soup = BeautifulSoup(self.html, 'html.parser')
+        secoes = soup.find_all('h3', class_='category')
 
-        categorias = container.find_all('h4', class_='subtitle')
+        for secao in secoes[1:]:
+            nome_categoria = secao.get_text(strip=True)
+            tabela = secao.find_next_sibling('table')
 
-        for categoria_tag in categorias:
-            nome_categoria = categoria_tag.get_text(strip=True)
-            lista_da_categoria = categoria_tag.find_next_sibling('div', class_='list')
-            atletas = lista_da_categoria.find_all('div', class_='athlete-item')
-
-            for atleta in atletas:
-                posicao = atleta.find('div', class_='position-athlete').get_text(strip=True)
-                p = atleta.find('p')
-                nome = p.contents[0].strip()
-                academia = p.find('span').get_text(strip=True)
-
+            for linha in tabela.find('tbody').find_all('tr'):
                 resultados.append({
                     'categoria': nome_categoria,
-                    'posicao': posicao,
-                    'nome': nome,
-                    'academia': academia
+                    'posicao': linha.find('td', class_='place').get_text(strip=True),
+                    'nome': linha.find('div', class_='athlete-name').get_text(strip=True),
+                    'academia': linha.find('div', class_='academy-name').get_text(strip=True),
                 })
+
         return resultados
-    
 
     def coletar(self):
         self.buscar_html()
@@ -74,8 +76,19 @@ class SulBrasileiroCollector:
 
 
 if __name__ == "__main__":
-    coletor2024 = SulBrasileiroCollector(championship_id=2377, ano=2024)
-    dados = coletor2024.coletar()
-    print(dados['ano'])
-    print(len(dados['academias']))
-    print(len(dados['atletas']))
+    campeonatos = carregar_campeonatos()
+    anos_teste = [2012, 2016]
+
+    for ano, champ_id in campeonatos.items():
+        if ano not in anos_teste:
+            continue # aqui para testar alguns anos específicos, você pode adicionar ou remover anos da lista anos_teste
+
+        try:
+            coletor = SulBrasileiroCollector(championship_id=champ_id, ano=ano)
+            dados = coletor.coletar()
+            print(f"Ano: {dados['ano']}, Academias: {len(dados['academias'])}, Atletas: {len(dados['atletas'])}")
+        except Exception as erro:
+            print(f"{ano}: FALHOU -> {type(erro).__name__}: {erro}")
+
+        time.sleep(2)  # Adiciona um pequeno atraso entre as requisições para evitar sobrecarga no servidor
+
