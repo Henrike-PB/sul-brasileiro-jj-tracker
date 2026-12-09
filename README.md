@@ -7,6 +7,8 @@ desempenho gaúcho ao longo das edições.
 O resultado oficial traz o nome da academia de cada atleta, mas não o estado dela. A parte
 central do projeto é inferir essa origem com uma segunda fonte e validar a inferência.
 
+**Site com os gráficos:** https://henrike-pb.github.io/sul-brasileiro-jj-tracker/
+
 ## Principais achados
 
 - **12 edições, 8.116 pódios e 632 academias.** Não houve Sul-Brasileiro em 2017, 2018 e 2021.
@@ -46,6 +48,7 @@ flowchart LR
     B --> H[analisar.py<br/>DuckDB]
     G --> H
     H --> I[(data/gold/*.json)]
+    I -->|montar_site.py| J[site estático<br/>GitHub Pages]
 ```
 
 | Etapa | Script | O que faz |
@@ -54,6 +57,7 @@ flowchart LR
 | Segunda fonte | `soucompetidor.py` | Classe `RankingEquipesCollector`. Coleta os rankings anuais **por equipe** da FJJ-RS (2019–2026), do Pro RS (2025–2026) e da Copa Sul - RS, listados em `config/rankings_rs.json`. Lê só nome de equipe e medalhas, nunca dados de atletas. |
 | Classificação | `classificar_academias.py` | Cruza os nomes das duas fontes e classifica cada academia como **RS**, **rede**, **fora** ou **incerta**, gravando o motivo de cada decisão. |
 | Análise | `analisar.py` | Faz consultas SQL no DuckDB direto sobre os Parquet e o CSV e gera JSONs agregados para visualização. |
+| Site | `site/` + `montar_site.py` | Página estática (HTML, CSS e JS sem framework) que lê os JSONs de `data/gold/` e desenha os gráficos em SVG, com modo claro/escuro, tooltip no mouse e no teclado e tabela para cada gráfico. Publicada pelo workflow `.github/workflows/pages.yml` a cada push na `main`. |
 
 ## Como as academias foram classificadas
 
@@ -106,6 +110,9 @@ python parser.py                       # ~30 s: 12 edições, com pausa entre re
 python soucompetidor.py                # ~2 min: 10 rankings, com pausa de 2 s
 python classificar_academias.py
 python analisar.py
+
+python montar_site.py                  # copia site/ e data/gold/ para _site/
+python -m http.server -d _site 8000    # abre em http://localhost:8000
 ```
 
 ## Fontes e uso responsável
@@ -119,10 +126,9 @@ python analisar.py
 
 ## Stack
 
-Python · requests · BeautifulSoup · pandas · Parquet (pyarrow) · DuckDB
+Python · requests · BeautifulSoup · pandas · Parquet (pyarrow) · DuckDB · HTML/CSS/JS + SVG · GitHub Actions + Pages
 
 ## Próximos passos
 
-- Front estático (GitHub Pages) consumindo `data/gold/`.
 - Automação com GitHub Actions para atualizar os dados a cada nova edição.
 - Validar a regra ajustada com uma amostra nova de academias.
