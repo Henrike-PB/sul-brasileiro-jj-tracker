@@ -1,0 +1,38 @@
+[
+  {
+    "faixa":"Azul",
+    "podios":2197,
+    "podios_rs":195,
+    "pct_rs":8.9
+  },
+  {
+    "faixa":"Preta",
+    "podios":2098,
+    "podios_rs":133,
+    "pct_rs":6.3
+  },
+  {
+    "faixa":"Roxa",
+    "podios":1617,
+    "podios_rs":142,
+    "pct_rs":8.8
+  },
+  {
+    "faixa":"Marrom",
+    "podios":1297,
+    "podios_rs":89,
+    "pct_rs":6.9
+  },
+  {
+    "faixa":"Branca",
+    "podios":791,
+    "podios_rs":96,
+    "pct_rs":12.1
+  },
+  {
+    "faixa":"Branca, Cinza, Amarela, Laranja, Verde",
+    "podios":116,
+    "podios_rs":18,
+    "pct_rs":15.5
+  }
+]
