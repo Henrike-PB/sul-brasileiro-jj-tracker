@@ -44,7 +44,8 @@ SIGLAS_FORA = ["sc", "sp", "pr", "rj"]
 REDES = ["gracie barra", "alliance", "checkmat", "nova união", "gf team", "gfteam",
          "atos", "carlson gracie", "ns brotherhood", "zenith",
          "rilion gracie", "gracie humaita", "cicero costha",
-         "de la riva", "dream art", "dreamart"]
+         "de la riva", "dream art", "dreamart",
+         "guigo", "sylvio behring"]
 
 
 def carregar_atletas():

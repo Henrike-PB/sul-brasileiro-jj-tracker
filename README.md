@@ -12,9 +12,9 @@ central do projeto é inferir essa origem com uma segunda fonte e validar a infe
 ## Principais achados
 
 - **12 edições, 8.116 pódios e 632 academias.** Não houve Sul-Brasileiro em 2017, 2018 e 2021.
-- **41 academias gaúchas somam 673 pódios (8,3%)**, sendo 235 ouros.
-- **A participação gaúcha caiu e voltou a subir.** Entre 2012 e 2016, o RS teve de 10% a 17% dos
-  pódios. Entre 2019 e 2022, ficou entre 4% e 7%. Em 2026, chegou a 8,0% (77 pódios).
+- **38 academias gaúchas somam 639 pódios (7,9%)**, sendo 224 ouros.
+- **A participação gaúcha caiu e voltou a subir.** Entre 2012 e 2016, o RS teve de 10% a 16% dos
+  pódios. Entre 2019 e 2022, ficou entre 4% e 5%. Em 2026, chegou a 8,0% (77 pódios).
 - **No mesmo período, as redes nacionais cresceram:** tinham 29% dos pódios em 2012, passaram de
   50% em 2019 e 2020 e hoje estão em torno de 43%.
   Uma hipótese que os dados sugerem, mas não provam: parte das academias locais passou a
@@ -22,7 +22,7 @@ central do projeto é inferir essa origem com uma segunda fonte e validar a infe
   Sul-Brasileiro entre 2019 e 2022, justamente quando a Atos passa a aparecer em todas as edições.
 - **Melhores campanhas gaúchas no ranking de academias:** a Guetho foi **campeã geral em 2015**,
   e a Scorpyon ficou em **6º lugar em 2026**, a melhor colocação gaúcha desde 2015.
-- **O RS vai melhor nas faixas de base.** Tem 12,1% dos pódios na faixa branca e 6,3% na preta.
+- **O RS vai melhor nas faixas de base.** Tem 12,0% dos pódios na faixa branca e 6,2% na preta.
 
 | Academia gaúcha | Ouros | Pratas | Bronzes | Pódios | Edições |
 | --- | --- | --- | --- | --- | --- |
@@ -76,18 +76,23 @@ Para comparar nomes entre as fontes, cada nome vira uma chave normalizada, sem a
 espaço e sem palavras genéricas. Assim, "Scorpyon Jiu-Jitsu" e "SCORPYON JIU JITSU" viram a
 mesma chave, "scorpyon".
 
-**Validação:** uma amostra de 20 academias foi verificada às cegas por pesquisa na web. A regra
-original acertou 14 de 18 casos verificáveis. Os erros levaram ao critério de medalhas e a
-algumas correções manuais. O método, os resultados e as ressalvas estão em
+**Validação:** duas amostras de academias foram verificadas às cegas por pesquisa na web. Na
+primeira, a regra original acertou 14 de 18 casos verificáveis, e os erros levaram ao critério de
+medalhas. Na segunda, com 20 academias novas, a regra ajustada acertou **17 de 20 (85%)**. Os
+erros eram duas redes que faltavam na lista e uma academia do PR que compete muito no RS, e todos
+foram corrigidos. O método, os resultados e as ressalvas estão em
 [`docs/validacao_classificacao.md`](docs/validacao_classificacao.md).
 
 ### Limitações
 
 - **"RS" quer dizer "compete com frequência no circuito gaúcho"**, não o endereço da academia.
-- **As redes nacionais (44% dos pódios) não são separadas por estado.** O resultado oficial não
+- **As redes nacionais (45% dos pódios) não são separadas por estado.** O resultado oficial não
   diz de qual filial é cada atleta, então os números do RS são um **piso**.
 - **O circuito gaúcho coberto começa em 2019.** Uma academia gaúcha que parou de competir antes
   disso pode aparecer como "fora", o que subestima o RS nas primeiras edições.
+- **Visitantes frequentes e redes novas escapam da regra.** Uma academia de outro estado com muitas
+  medalhas no circuito gaúcho passa como RS, e uma rede que ainda não está na lista é tratada como
+  academia independente. Esses casos só saem com correção manual.
 
 ## Dados gerados (`data/gold/`)
 

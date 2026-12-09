@@ -64,10 +64,10 @@
 
     <section class="cartao" aria-labelledby="titulo-academias">
       <h2 id="titulo-academias">As academias gaúchas que mais sobem no pódio</h2>
-      <p class="subtitulo">Total de pódios (ouro, prata e bronze) somando todas as edições. As 15 primeiras de 41. Clique numa barra para ver a academia ano a ano.</p>
+      <p class="subtitulo">Total de pódios (ouro, prata e bronze) somando todas as edições. As 15 primeiras de <span data-n-academias>38</span>. Clique numa barra para ver a academia ano a ano.</p>
       <div class="grafico" id="grafico-academias"></div>
       <details>
-        <summary>Ver as 41 academias</summary>
+        <summary>Ver as <span data-n-academias>38</span> academias</summary>
         <div class="tabela-rolagem"><table id="tabela-academias"></table></div>
       </details>
     </section>
@@ -119,11 +119,12 @@
         <li>nunca aparece → <strong>fora</strong>.</li>
       </ol>
       <p>
-        Validei a regra pesquisando às cegas a cidade de 20 academias (as 10 com mais pódios em cada
-        lado). A regra original acertou 14 de 18 casos verificáveis. Dois erros eram academias de
+        A regra foi conferida em duas amostras, pesquisando às cegas a cidade de cada academia. Na
+        primeira, a regra original acertou 14 de 18 casos verificáveis. Dois erros eram academias de
         Santa Catarina que competem pouco no RS, e daí veio o corte de 10 medalhas; os outros dois
-        eram redes com filial em Porto Alegre. Como o ajuste usou a mesma amostra, o acerto depois
-        dele (16 de 18) é otimista.
+        eram redes com filial em Porto Alegre. Na segunda, com 20 academias novas, a regra ajustada
+        acertou 17 (85%). Os três erros foram corrigidos: duas redes que faltavam na lista e uma
+        academia de Curitiba que compete muito no circuito gaúcho.
       </p>
       <p>
         Código, dados e a validação completa:

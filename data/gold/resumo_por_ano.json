@@ -6,18 +6,18 @@
     "ouros_rs":20,
     "pct_rs":12.2,
     "pct_rede":29.1,
-    "pct_fora":51.8,
-    "pct_incerta":6.9
+    "pct_fora":52.3,
+    "pct_incerta":6.4
   },
   {
     "ano":2013,
     "podios":511,
-    "podios_rs":64,
+    "podios_rs":63,
     "ouros_rs":24,
-    "pct_rs":12.5,
+    "pct_rs":12.3,
     "pct_rede":33.5,
-    "pct_fora":45.6,
-    "pct_incerta":8.4
+    "pct_fora":46.8,
+    "pct_incerta":7.4
   },
   {
     "ano":2014,
@@ -26,48 +26,48 @@
     "ouros_rs":15,
     "pct_rs":10.0,
     "pct_rede":43.2,
-    "pct_fora":38.6,
-    "pct_incerta":8.2
+    "pct_fora":40.0,
+    "pct_incerta":6.8
   },
   {
     "ano":2015,
     "podios":501,
-    "podios_rs":86,
+    "podios_rs":82,
     "ouros_rs":31,
-    "pct_rs":17.2,
+    "pct_rs":16.4,
     "pct_rede":34.7,
-    "pct_fora":39.7,
-    "pct_incerta":8.4
+    "pct_fora":42.1,
+    "pct_incerta":6.8
   },
   {
     "ano":2016,
     "podios":576,
-    "podios_rs":62,
-    "ouros_rs":20,
-    "pct_rs":10.8,
-    "pct_rede":43.8,
-    "pct_fora":38.4,
-    "pct_incerta":7.1
+    "podios_rs":58,
+    "ouros_rs":18,
+    "pct_rs":10.1,
+    "pct_rede":44.1,
+    "pct_fora":41.7,
+    "pct_incerta":4.2
   },
   {
     "ano":2019,
     "podios":726,
-    "podios_rs":39,
-    "ouros_rs":13,
-    "pct_rs":5.4,
-    "pct_rede":52.6,
-    "pct_fora":37.9,
-    "pct_incerta":4.1
+    "podios_rs":36,
+    "ouros_rs":12,
+    "pct_rs":5.0,
+    "pct_rede":53.2,
+    "pct_fora":40.8,
+    "pct_incerta":1.1
   },
   {
     "ano":2020,
     "podios":737,
-    "podios_rs":48,
-    "ouros_rs":14,
-    "pct_rs":6.5,
-    "pct_rede":53.1,
-    "pct_fora":35.3,
-    "pct_incerta":5.2
+    "podios_rs":34,
+    "ouros_rs":8,
+    "pct_rs":4.6,
+    "pct_rede":55.0,
+    "pct_fora":38.1,
+    "pct_incerta":2.3
   },
   {
     "ano":2022,
@@ -76,28 +76,28 @@
     "ouros_rs":10,
     "pct_rs":4.4,
     "pct_rede":49.3,
-    "pct_fora":42.7,
-    "pct_incerta":3.6
+    "pct_fora":45.0,
+    "pct_incerta":1.3
   },
   {
     "ano":2023,
     "podios":750,
-    "podios_rs":52,
+    "podios_rs":46,
     "ouros_rs":19,
-    "pct_rs":6.9,
-    "pct_rede":46.8,
-    "pct_fora":41.9,
-    "pct_incerta":4.4
+    "pct_rs":6.1,
+    "pct_rede":48.5,
+    "pct_fora":43.5,
+    "pct_incerta":1.9
   },
   {
     "ano":2024,
     "podios":832,
-    "podios_rs":51,
-    "ouros_rs":23,
-    "pct_rs":6.1,
-    "pct_rede":45.0,
+    "podios_rs":49,
+    "ouros_rs":21,
+    "pct_rs":5.9,
+    "pct_rede":47.5,
     "pct_fora":44.6,
-    "pct_incerta":4.3
+    "pct_incerta":2.0
   },
   {
     "ano":2025,
@@ -105,9 +105,9 @@
     "podios_rs":58,
     "ouros_rs":23,
     "pct_rs":7.1,
-    "pct_rede":44.5,
-    "pct_fora":43.5,
-    "pct_incerta":5.0
+    "pct_rede":45.3,
+    "pct_fora":44.5,
+    "pct_incerta":3.2
   },
   {
     "ano":2026,
@@ -115,8 +115,8 @@
     "podios_rs":77,
     "ouros_rs":23,
     "pct_rs":8.0,
-    "pct_rede":42.8,
-    "pct_fora":45.0,
-    "pct_incerta":4.2
+    "pct_rede":43.0,
+    "pct_fora":46.1,
+    "pct_incerta":3.0
   }
 ]
