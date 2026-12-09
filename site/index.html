@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sul-Brasileiro de Jiu-Jitsu: o RS no pódio</title>
+  <meta name="description" content="Quanto as academias gaúchas sobem no pódio do Campeonato Sul-Brasileiro de Jiu-Jitsu, de 2012 a 2026.">
+  <meta property="og:title" content="Sul-Brasileiro de Jiu-Jitsu: o RS no pódio">
+  <meta property="og:description" content="12 edições, 8.116 pódios: quanto as academias gaúchas sobem no pódio do Sul-Brasileiro.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥋</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // aplica o tema salvo antes de pintar, pra não piscar
+    try {
+      const tema = localStorage.getItem("tema");
+      if (tema === "light" || tema === "dark") document.documentElement.dataset.theme = tema;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha">
+      <p class="sobretitulo">Campeonato Sul-Brasileiro de Jiu-Jitsu · CBJJ · 2012–2026</p>
+      <button type="button" id="alternar-tema" class="botao-tema" aria-label="Alternar tema claro/escuro">
+        <span aria-hidden="true">◐</span> <span id="rotulo-tema">Tema</span>
+      </button>
+    </div>
+    <h1>O RS no pódio do Sul-Brasileiro</h1>
+    <p class="lead">
+      O resultado oficial traz a academia de cada medalhista, mas não o estado dela. Este projeto
+      cruza os pódios com os rankings de equipes do circuito gaúcho para descobrir quais academias
+      são do Rio Grande do Sul e quanto elas sobem no pódio.
+    </p>
+  </header>
+
+  <main>
+    <section aria-labelledby="titulo-numeros">
+      <h2 id="titulo-numeros" class="visualmente-oculto">Números gerais</h2>
+      <div class="kpis" id="kpis" aria-live="polite"></div>
+      <p class="nota">
+        O número do RS é um <strong>piso</strong>. <span id="pct-rede-geral">Boa parte</span> dos pódios
+        é de redes nacionais (Alliance, Gracie Barra, Checkmat…), que têm filiais no RS, mas o
+        resultado não diz de qual filial veio cada atleta.
+      </p>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-edicoes">
+      <h2 id="titulo-edicoes">De quem são os pódios, edição a edição</h2>
+      <p class="subtitulo" id="sub-edicoes">Participação de cada grupo de academias no total de pódios da edição.</p>
+      <ul class="legenda" aria-label="Legenda">
+        <li><span class="amostra serie-rs"></span>Academias gaúchas</li>
+        <li><span class="amostra serie-rede"></span>Redes nacionais</li>
+        <li><span class="amostra serie-outras"></span>Outras academias</li>
+      </ul>
+      <div class="grafico" id="grafico-edicoes"></div>
+      <p class="nota">Não houve Sul-Brasileiro em 2017, 2018 e 2021. "Outras academias" junta as de fora do RS e as que não deu pra classificar.</p>
+      <details>
+        <summary>Ver tabela</summary>
+        <div class="tabela-rolagem"><table id="tabela-edicoes"></table></div>
+      </details>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-academias">
+      <h2 id="titulo-academias">As academias gaúchas que mais sobem no pódio</h2>
+      <p class="subtitulo">Total de pódios (ouro, prata e bronze) somando todas as edições. As 15 primeiras de 41. Clique numa barra para ver a academia ano a ano.</p>
+      <div class="grafico" id="grafico-academias"></div>
+      <details>
+        <summary>Ver as 41 academias</summary>
+        <div class="tabela-rolagem"><table id="tabela-academias"></table></div>
+      </details>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-academia-ano">
+      <h2 id="titulo-academia-ano">Uma academia, edição a edição</h2>
+      <div class="controles">
+        <label for="escolha-academia">Academia</label>
+        <select id="escolha-academia"></select>
+      </div>
+      <p class="subtitulo" id="sub-academia-ano"></p>
+      <div class="grafico" id="grafico-academia-ano"></div>
+      <details>
+        <summary>Ver tabela</summary>
+        <div class="tabela-rolagem"><table id="tabela-academia-ano"></table></div>
+      </details>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-faixas">
+      <h2 id="titulo-faixas">O RS vai melhor nas faixas de base</h2>
+      <p class="subtitulo">Percentual dos pódios de cada faixa que ficou com academias gaúchas.</p>
+      <div class="grafico" id="grafico-faixas"></div>
+      <details>
+        <summary>Ver tabela</summary>
+        <div class="tabela-rolagem"><table id="tabela-faixas"></table></div>
+      </details>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-top10">
+      <h2 id="titulo-top10">Gaúchas no top 10 do ranking de academias</h2>
+      <p class="subtitulo">Ranking oficial por equipes de cada edição. A Guetho foi campeã geral em 2015.</p>
+      <div class="tabela-rolagem"><table id="tabela-top10"></table></div>
+    </section>
+
+    <section class="cartao metodo" aria-labelledby="titulo-metodo">
+      <h2 id="titulo-metodo">Como as academias foram classificadas</h2>
+      <p>
+        A CBJJ publica o nome da academia de cada medalhista, mas não o estado. Para inferir a
+        origem, cruzei os nomes com os rankings <strong>por equipe</strong> do circuito gaúcho
+        (FJJ-RS, Pro RS e Copa Sul) no SouCompetidor. A primeira regra que valer decide:
+      </p>
+      <ol>
+        <li>correção manual, com fonte registrada;</li>
+        <li>nome cita cidade ou sigla do RS (Porto Alegre, Caxias, Pelotas…) → <strong>RS</strong>;</li>
+        <li>nome cita outro estado ou país → <strong>fora</strong>;</li>
+        <li>rede nacional (Alliance, Gracie Barra, Checkmat, Atos…) → <strong>rede</strong>;</li>
+        <li>aparece em 2+ rankings gaúchos <em>e</em> tem 10+ medalhas neles → <strong>RS</strong>;</li>
+        <li>aparece pouco no circuito gaúcho → <strong>incerta</strong>;</li>
+        <li>nunca aparece → <strong>fora</strong>.</li>
+      </ol>
+      <p>
+        Validei a regra pesquisando às cegas a cidade de 20 academias (as 10 com mais pódios em cada
+        lado). A regra original acertou 14 de 18 casos verificáveis. Dois erros eram academias de
+        Santa Catarina que competem pouco no RS, e daí veio o corte de 10 medalhas; os outros dois
+        eram redes com filial em Porto Alegre. Como o ajuste usou a mesma amostra, o acerto depois
+        dele (16 de 18) é otimista.
+      </p>
+      <p>
+        Código, dados e a validação completa:
+        <a href="https://github.com/Henrike-PB/sul-brasileiro-jj-tracker">github.com/Henrike-PB/sul-brasileiro-jj-tracker</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>
+      Fontes: resultados públicos da CBJJ (cbjj.com.br) e rankings de equipes do SouCompetidor.
+      Só nomes de academias e medalhas; nenhum dado pessoal de atleta é publicado aqui.
+    </p>
+    <p>Projeto pessoal de <a href="https://github.com/Henrike-PB">Henrike-PB</a>.</p>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
