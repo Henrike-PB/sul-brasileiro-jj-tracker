@@ -96,18 +96,6 @@
     "motivo_classificacao":"presença forte no circuito gaúcho"
   },
   {
-    "academia":"Guigo JJ",
-    "podios":25,
-    "ouros":9,
-    "pratas":9,
-    "bronzes":7,
-    "podios_faixa_preta":3,
-    "edicoes":4,
-    "primeira_edicao":2019,
-    "ultima_edicao":2024,
-    "motivo_classificacao":"presença forte no circuito gaúcho"
-  },
-  {
     "academia":"Dream Art Porto Alegre",
     "podios":14,
     "ouros":6,
@@ -228,18 +216,6 @@
     "motivo_classificacao":"presença forte no circuito gaúcho"
   },
   {
-    "academia":"Guigo BJJ",
-    "podios":2,
-    "ouros":2,
-    "pratas":0,
-    "bronzes":0,
-    "podios_faixa_preta":0,
-    "edicoes":1,
-    "primeira_edicao":2016,
-    "ultima_edicao":2016,
-    "motivo_classificacao":"presença forte no circuito gaúcho"
-  },
-  {
     "academia":"De La Riva Poa",
     "podios":7,
     "ouros":1,
@@ -276,18 +252,6 @@
     "motivo_classificacao":"presença forte no circuito gaúcho"
   },
   {
-    "academia":"Schubert Jiu-Jitsu",
-    "podios":7,
-    "ouros":0,
-    "pratas":0,
-    "bronzes":7,
-    "podios_faixa_preta":0,
-    "edicoes":3,
-    "primeira_edicao":2013,
-    "ultima_edicao":2016,
-    "motivo_classificacao":"presença forte no circuito gaúcho"
-  },
-  {
     "academia":"Haubert Team",
     "podios":4,
     "ouros":0,
@@ -297,6 +261,18 @@
     "edicoes":3,
     "primeira_edicao":2020,
     "ultima_edicao":2024,
+    "motivo_classificacao":"presença forte no circuito gaúcho"
+  },
+  {
+    "academia":"Barden BJJ",
+    "podios":3,
+    "ouros":0,
+    "pratas":1,
+    "bronzes":2,
+    "podios_faixa_preta":1,
+    "edicoes":2,
+    "primeira_edicao":2025,
+    "ultima_edicao":2026,
     "motivo_classificacao":"presença forte no circuito gaúcho"
   },
   {
@@ -312,18 +288,6 @@
     "motivo_classificacao":"nome cita cidade\/sigla do RS"
   },
   {
-    "academia":"Barden BJJ",
-    "podios":3,
-    "ouros":0,
-    "pratas":1,
-    "bronzes":2,
-    "podios_faixa_preta":1,
-    "edicoes":2,
-    "primeira_edicao":2025,
-    "ultima_edicao":2026,
-    "motivo_classificacao":"presença forte no circuito gaúcho"
-  },
-  {
     "academia":"Brigadeiro Brazilian Jiu-Jitsu",
     "podios":2,
     "ouros":0,
@@ -333,18 +297,6 @@
     "edicoes":2,
     "primeira_edicao":2025,
     "ultima_edicao":2026,
-    "motivo_classificacao":"presença forte no circuito gaúcho"
-  },
-  {
-    "academia":"Overmatch BJJ",
-    "podios":2,
-    "ouros":0,
-    "pratas":0,
-    "bronzes":2,
-    "podios_faixa_preta":0,
-    "edicoes":2,
-    "primeira_edicao":2022,
-    "ultima_edicao":2024,
     "motivo_classificacao":"presença forte no circuito gaúcho"
   },
   {
@@ -360,18 +312,6 @@
     "motivo_classificacao":"nome cita cidade\/sigla do RS"
   },
   {
-    "academia":"RS",
-    "podios":2,
-    "ouros":0,
-    "pratas":2,
-    "bronzes":0,
-    "podios_faixa_preta":0,
-    "edicoes":1,
-    "primeira_edicao":2012,
-    "ultima_edicao":2012,
-    "motivo_classificacao":"nome cita cidade\/sigla do RS"
-  },
-  {
     "academia":"Izaguirre Jiu-Jitsu",
     "podios":2,
     "ouros":0,
@@ -384,16 +324,52 @@
     "motivo_classificacao":"presença forte no circuito gaúcho"
   },
   {
-    "academia":"Zenith RS",
+    "academia":"Overmatch BJJ",
+    "podios":2,
+    "ouros":0,
+    "pratas":0,
+    "bronzes":2,
+    "podios_faixa_preta":0,
+    "edicoes":2,
+    "primeira_edicao":2022,
+    "ultima_edicao":2024,
+    "motivo_classificacao":"presença forte no circuito gaúcho"
+  },
+  {
+    "academia":"RS",
+    "podios":2,
+    "ouros":0,
+    "pratas":2,
+    "bronzes":0,
+    "podios_faixa_preta":0,
+    "edicoes":1,
+    "primeira_edicao":2012,
+    "ultima_edicao":2012,
+    "motivo_classificacao":"nome cita cidade\/sigla do RS"
+  },
+  {
+    "academia":"Academia Coliseu",
+    "podios":1,
+    "ouros":0,
+    "pratas":0,
+    "bronzes":1,
+    "podios_faixa_preta":0,
+    "edicoes":1,
+    "primeira_edicao":2015,
+    "ultima_edicao":2015,
+    "motivo_classificacao":"presença forte no circuito gaúcho"
+  },
+  {
+    "academia":"DFT Jiu-Jitsu",
     "podios":1,
     "ouros":0,
     "pratas":1,
     "bronzes":0,
-    "podios_faixa_preta":1,
+    "podios_faixa_preta":0,
     "edicoes":1,
-    "primeira_edicao":2019,
-    "ultima_edicao":2019,
-    "motivo_classificacao":"nome cita cidade\/sigla do RS"
+    "primeira_edicao":2026,
+    "ultima_edicao":2026,
+    "motivo_classificacao":"presença forte no circuito gaúcho"
   },
   {
     "academia":"DKM Jiu-Jitsu",
@@ -405,6 +381,30 @@
     "edicoes":1,
     "primeira_edicao":2026,
     "ultima_edicao":2026,
+    "motivo_classificacao":"presença forte no circuito gaúcho"
+  },
+  {
+    "academia":"Drill BJJ Porto Alegre",
+    "podios":1,
+    "ouros":0,
+    "pratas":1,
+    "bronzes":0,
+    "podios_faixa_preta":0,
+    "edicoes":1,
+    "primeira_edicao":2016,
+    "ultima_edicao":2016,
+    "motivo_classificacao":"nome cita cidade\/sigla do RS"
+  },
+  {
+    "academia":"Equipe Gavião JJ",
+    "podios":1,
+    "ouros":0,
+    "pratas":0,
+    "bronzes":1,
+    "podios_faixa_preta":0,
+    "edicoes":1,
+    "primeira_edicao":2013,
+    "ultima_edicao":2013,
     "motivo_classificacao":"presença forte no circuito gaúcho"
   },
   {
@@ -420,18 +420,6 @@
     "motivo_classificacao":"presença forte no circuito gaúcho"
   },
   {
-    "academia":"Academia Coliseu",
-    "podios":1,
-    "ouros":0,
-    "pratas":0,
-    "bronzes":1,
-    "podios_faixa_preta":0,
-    "edicoes":1,
-    "primeira_edicao":2015,
-    "ultima_edicao":2015,
-    "motivo_classificacao":"presença forte no circuito gaúcho"
-  },
-  {
     "academia":"Fight Club MMA - Passo Fundo RS",
     "podios":1,
     "ouros":0,
@@ -441,18 +429,6 @@
     "edicoes":1,
     "primeira_edicao":2026,
     "ultima_edicao":2026,
-    "motivo_classificacao":"nome cita cidade\/sigla do RS"
-  },
-  {
-    "academia":"Drill BJJ Porto Alegre",
-    "podios":1,
-    "ouros":0,
-    "pratas":1,
-    "bronzes":0,
-    "podios_faixa_preta":0,
-    "edicoes":1,
-    "primeira_edicao":2016,
-    "ultima_edicao":2016,
     "motivo_classificacao":"nome cita cidade\/sigla do RS"
   },
   {
@@ -468,27 +444,15 @@
     "motivo_classificacao":"presença forte no circuito gaúcho"
   },
   {
-    "academia":"Equipe Gavião JJ",
-    "podios":1,
-    "ouros":0,
-    "pratas":0,
-    "bronzes":1,
-    "podios_faixa_preta":0,
-    "edicoes":1,
-    "primeira_edicao":2013,
-    "ultima_edicao":2013,
-    "motivo_classificacao":"presença forte no circuito gaúcho"
-  },
-  {
-    "academia":"DFT Jiu-Jitsu",
+    "academia":"Zenith RS",
     "podios":1,
     "ouros":0,
     "pratas":1,
     "bronzes":0,
-    "podios_faixa_preta":0,
+    "podios_faixa_preta":1,
     "edicoes":1,
-    "primeira_edicao":2026,
-    "ultima_edicao":2026,
-    "motivo_classificacao":"presença forte no circuito gaúcho"
+    "primeira_edicao":2019,
+    "ultima_edicao":2019,
+    "motivo_classificacao":"nome cita cidade\/sigla do RS"
   }
 ]

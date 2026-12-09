@@ -6,7 +6,19 @@ import requests
 from bs4 import BeautifulSoup
 import pandas as pd
 
-CAMINHO_CAMPEONATOS = Path(__file__).parent / "config" / "campeonatos.json"
+PASTA = Path(__file__).parent
+CAMINHO_CAMPEONATOS = PASTA / "config" / "campeonatos.json"
+PASTA_ACADEMIAS = PASTA / "data" / "academias"
+PASTA_ATLETAS = PASTA / "data" / "atletas"
+
+# Escrita determinística do Parquet particionado: cada execução substitui a partição do ano
+# (em vez de acumular arquivos) e usa sempre o mesmo nome de arquivo. Assim, rodar de novo com
+# os mesmos dados não gera diff no git.
+OPCOES_PARQUET = {
+    "partition_cols": ["ano"],
+    "basename_template": "parte-{i}.parquet",
+    "existing_data_behavior": "delete_matching",
+}
 
 
 def carregar_campeonatos(caminho=CAMINHO_CAMPEONATOS):
@@ -17,6 +29,7 @@ def carregar_campeonatos(caminho=CAMINHO_CAMPEONATOS):
 
 class SulBrasileiroCollector:
     BASE_URL = "https://cbjj.com.br/events/{id}/results"
+    HEADERS = {"User-Agent": "sul-brasileiro-jj-tracker/0.1 (projeto pessoal de portfolio)"}
 
     def __init__(self, championship_id, ano):
         self.championship_id = championship_id
@@ -26,7 +39,7 @@ class SulBrasileiroCollector:
 
 
     def buscar_html(self):
-        response = requests.get(self.url, timeout=30)
+        response = requests.get(self.url, headers=self.HEADERS, timeout=30)
         response.raise_for_status()
         self.html = response.text
         return self.html
@@ -81,6 +94,7 @@ if __name__ == "__main__":
 
     todas_academias = []
     todos_atletas = []
+    falhas = []
 
     for ano, champ_id in campeonatos.items():
         
@@ -99,10 +113,18 @@ if __name__ == "__main__":
             print(f"Ano: {dados['ano']}, Academias: {len(dados['academias'])}, Atletas: {len(dados['atletas'])}")
         except Exception as erro:
             print(f"{ano}: FALHOU -> {type(erro).__name__}: {erro}")
+            falhas.append(ano)
 
         time.sleep(2)  # Adiciona um pequeno atraso entre as requisições para evitar sobrecarga no servidor
 
         
-    pd.DataFrame(todas_academias).to_parquet("data/academias", partition_cols=["ano"])
-    pd.DataFrame(todos_atletas).to_parquet("data/atletas", partition_cols=["ano"])
+    if not todos_atletas:
+        raise SystemExit("Nenhuma edição foi coletada; nada foi salvo.")
+
+    # Só as partições dos anos coletados são substituídas; um ano que falhou mantém os dados antigos.
+    pd.DataFrame(todas_academias).to_parquet(PASTA_ACADEMIAS, **OPCOES_PARQUET)
+    pd.DataFrame(todos_atletas).to_parquet(PASTA_ATLETAS, **OPCOES_PARQUET)
     print(f"Salvo: {len(todas_academias)} academias, {len(todos_atletas)} atletas")
+
+    if falhas:
+        raise SystemExit(f"Falharam {len(falhas)} edições: {falhas}")

@@ -70,7 +70,7 @@ CONSULTAS = {
         JOIN dim_academia d USING (academia)
         WHERE origem = 'RS'
         GROUP BY f.academia
-        ORDER BY ouros DESC, podios DESC
+        ORDER BY ouros DESC, podios DESC, f.academia
     """,
     # Série por academia gaúcha e ano (para gráfico de evolução)
     "academias_rs_por_ano": """
@@ -87,7 +87,7 @@ CONSULTAS = {
         SELECT ano, posicao, academia, pontos
         FROM ranking_academias
         WHERE origem = 'RS'
-        ORDER BY ano, posicao
+        ORDER BY ano, posicao, academia
     """,
     # Em que faixas o RS vai melhor
     "rs_por_faixa": """
@@ -97,7 +97,7 @@ CONSULTAS = {
                round(100 * avg((origem = 'RS')::INTEGER), 1) AS pct_rs
         FROM fato_podio
         GROUP BY faixa
-        ORDER BY podios DESC
+        ORDER BY podios DESC, faixa
     """,
 }
 

@@ -641,6 +641,7 @@ async function iniciar() {
   estado.academiaSelecionada = academias[0].academia;
 
   montarKpis(estado.dados);
+  for (const el of document.querySelectorAll("[data-n-academias]")) el.textContent = numero.format(academias.length);
   textosEdicoes(resumo);
   tabelaAcademias(academias);
   tabelaTop10(top10);
