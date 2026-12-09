@@ -86,6 +86,7 @@ class RankingEquipesCollector:
 
 if __name__ == "__main__":
     todas_equipes = []
+    falhas = []
 
     for ranking in carregar_rankings():
         try:
@@ -95,6 +96,12 @@ if __name__ == "__main__":
             print(f"{ranking['organizador']} {ranking['temporada']}: {len(equipes)} equipes")
         except Exception as erro:
             print(f"{ranking['organizador']} {ranking['temporada']}: FALHOU -> {type(erro).__name__}: {erro}")
+            falhas.append(f"{ranking['organizador']} {ranking['temporada']}")
+
+    # Com um ranking faltando, a classificação mudaria por falta de dado, não por mudança real.
+    # Então, se algo falhou, mantém o arquivo anterior e encerra com erro.
+    if falhas:
+        raise SystemExit(f"Falharam {len(falhas)} rankings: {falhas}. Arquivo anterior mantido.")
 
     # arquivo único (sem partição): cada execução substitui o anterior, sem duplicar
     pd.DataFrame(todas_equipes).to_parquet(CAMINHO_SAIDA, index=False)

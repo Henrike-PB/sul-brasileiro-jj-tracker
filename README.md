@@ -105,7 +105,6 @@ algumas correções manuais. O método, os resultados e as ressalvas estão em
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-rm -rf data/atletas data/academias    # o Parquet particionado acumula arquivos se não limpar
 python parser.py                       # ~30 s: 12 edições, com pausa entre requisições
 python soucompetidor.py                # ~2 min: 10 rankings, com pausa de 2 s
 python classificar_academias.py
@@ -114,6 +113,25 @@ python analisar.py
 python montar_site.py                  # copia site/ e data/gold/ para _site/
 python -m http.server -d _site 8000    # abre em http://localhost:8000
 ```
+
+Rodar de novo com os mesmos dados não gera diff: cada partição do Parquet é substituída com
+nome fixo, e as consultas têm ordem com desempate.
+
+## Atualização automática
+
+O workflow [`atualizar-dados.yml`](.github/workflows/atualizar-dados.yml) roda no dia 1 de cada
+mês (e à mão, em *Actions → Atualizar dados → Run workflow*). Ele recoleta as duas fontes,
+reclassifica as academias e regera `data/gold/`. Se algo mudou, sobe uma branch `dados/...` e abre
+um PR para a `dev` com um resumo feito por [`resumir_mudancas.py`](resumir_mudancas.py): pódios
+por categoria antes e depois, academias que mudaram de categoria e academias novas. Se o repo não
+permitir que o Actions crie PRs, ele abre uma issue com esse resumo e o link para abrir o PR.
+Quando os dados chegam à `main`, o site é publicado de novo.
+
+- **Nova edição do Sul-Brasileiro:** adicione o ID em `config/campeonatos.json` (é o número em
+  `cbjj.com.br/events/{id}/results`) e rode o workflow.
+- **Nova temporada do circuito gaúcho:** adicione o ranking em `config/rankings_rs.json`.
+- Se alguma edição ou ranking falhar na coleta, o workflow para com erro e nenhum PR é aberto.
+  Assim, uma falha de rede não vira mudança de classificação.
 
 ## Fontes e uso responsável
 
@@ -130,5 +148,4 @@ Python · requests · BeautifulSoup · pandas · Parquet (pyarrow) · DuckDB · 
 
 ## Próximos passos
 
-- Automação com GitHub Actions para atualizar os dados a cada nova edição.
-- Validar a regra ajustada com uma amostra nova de academias.
+- Descobrir sozinho o ID de uma edição nova, sem precisar editar `config/campeonatos.json`.
