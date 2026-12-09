@@ -63,7 +63,8 @@ def resumir_por_academia(atletas):
         primeiro_ano=("ano", "min"),
         ultimo_ano=("ano", "max")
     ).reset_index()
-    resumo = resumo.sort_values("podios", ascending=False)
+    # desempate pelo nome, para o CSV sair sempre na mesma ordem
+    resumo = resumo.sort_values(["podios", "academia"], ascending=[False, True])
     return resumo
 
 
