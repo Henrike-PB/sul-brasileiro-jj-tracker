@@ -1,0 +1,92 @@
+[
+  {
+    "ano":2012,
+    "posicao":3,
+    "academia":"Guetho Jiu-Jitsu",
+    "pontos":96
+  },
+  {
+    "ano":2012,
+    "posicao":10,
+    "academia":"Sul Jiu-Jitsu",
+    "pontos":52
+  },
+  {
+    "ano":2013,
+    "posicao":6,
+    "academia":"Sul Jiu-Jitsu",
+    "pontos":97
+  },
+  {
+    "ano":2013,
+    "posicao":7,
+    "academia":"Scorpyon Jiu-Jitsu",
+    "pontos":97
+  },
+  {
+    "ano":2014,
+    "posicao":8,
+    "academia":"Guetho Jiu-Jitsu",
+    "pontos":71
+  },
+  {
+    "ano":2014,
+    "posicao":10,
+    "academia":"Sul Jiu-Jitsu",
+    "pontos":40
+  },
+  {
+    "ano":2015,
+    "posicao":1,
+    "academia":"Guetho Jiu-Jitsu",
+    "pontos":161
+  },
+  {
+    "ano":2015,
+    "posicao":7,
+    "academia":"Scorpyon Jiu-Jitsu",
+    "pontos":99
+  },
+  {
+    "ano":2019,
+    "posicao":8,
+    "academia":"Scorpyon Jiu-Jitsu",
+    "pontos":69
+  },
+  {
+    "ano":2020,
+    "posicao":10,
+    "academia":"Guigo JJ",
+    "pontos":61
+  },
+  {
+    "ano":2022,
+    "posicao":10,
+    "academia":"Scorpyon Jiu-Jitsu",
+    "pontos":56
+  },
+  {
+    "ano":2024,
+    "posicao":10,
+    "academia":"Garra Team",
+    "pontos":54
+  },
+  {
+    "ano":2025,
+    "posicao":10,
+    "academia":"Julio Secco",
+    "pontos":59
+  },
+  {
+    "ano":2026,
+    "posicao":6,
+    "academia":"Scorpyon Jiu-Jitsu",
+    "pontos":112
+  },
+  {
+    "ano":2026,
+    "posicao":10,
+    "academia":"Equipe A",
+    "pontos":63
+  }
+]

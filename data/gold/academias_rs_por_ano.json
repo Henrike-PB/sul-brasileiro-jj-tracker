@@ -1,0 +1,800 @@
+[
+  {
+    "academia":"ACBJJ",
+    "ano":2015,
+    "podios":4,
+    "ouros":1
+  },
+  {
+    "academia":"ACBJJ",
+    "ano":2019,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"ACBJJ",
+    "ano":2024,
+    "podios":2,
+    "ouros":1
+  },
+  {
+    "academia":"Academia Coliseu",
+    "ano":2015,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Alliance Porto Alegre",
+    "ano":2012,
+    "podios":3,
+    "ouros":1
+  },
+  {
+    "academia":"Alliance Porto Alegre",
+    "ano":2013,
+    "podios":5,
+    "ouros":3
+  },
+  {
+    "academia":"Alliance Porto Alegre",
+    "ano":2024,
+    "podios":1,
+    "ouros":1
+  },
+  {
+    "academia":"Barden BJJ",
+    "ano":2025,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Barden BJJ",
+    "ano":2026,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Brigadeiro Brazilian Jiu-Jitsu",
+    "ano":2025,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Brigadeiro Brazilian Jiu-Jitsu",
+    "ano":2026,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"CT MR",
+    "ano":2013,
+    "podios":3,
+    "ouros":2
+  },
+  {
+    "academia":"DFT Jiu-Jitsu",
+    "ano":2026,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"DKM Jiu-Jitsu",
+    "ano":2026,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"De La Riva Poa",
+    "ano":2014,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"De La Riva Poa",
+    "ano":2015,
+    "podios":3,
+    "ouros":1
+  },
+  {
+    "academia":"De La Riva Poa",
+    "ano":2016,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"De La Riva Poa",
+    "ano":2019,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"De La Riva Porto Alegre",
+    "ano":2019,
+    "podios":1,
+    "ouros":1
+  },
+  {
+    "academia":"De La Riva Porto Alegre",
+    "ano":2020,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"De La Riva Porto Alegre",
+    "ano":2022,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Dojo Mestre Júlio Secco Pelotas",
+    "ano":2025,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Dojo Mestre Júlio Secco Pelotas",
+    "ano":2026,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Dream Art Porto Alegre",
+    "ano":2023,
+    "podios":7,
+    "ouros":2
+  },
+  {
+    "academia":"Dream Art Porto Alegre",
+    "ano":2024,
+    "podios":7,
+    "ouros":4
+  },
+  {
+    "academia":"Drill BJJ",
+    "ano":2015,
+    "podios":10,
+    "ouros":4
+  },
+  {
+    "academia":"Drill BJJ",
+    "ano":2016,
+    "podios":9,
+    "ouros":3
+  },
+  {
+    "academia":"Drill BJJ",
+    "ano":2019,
+    "podios":5,
+    "ouros":3
+  },
+  {
+    "academia":"Drill BJJ",
+    "ano":2022,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Drill BJJ",
+    "ano":2023,
+    "podios":8,
+    "ouros":3
+  },
+  {
+    "academia":"Drill BJJ",
+    "ano":2025,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Drill BJJ",
+    "ano":2026,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Drill BJJ Porto Alegre",
+    "ano":2016,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Equipe A",
+    "ano":2016,
+    "podios":18,
+    "ouros":4
+  },
+  {
+    "academia":"Equipe A",
+    "ano":2019,
+    "podios":3,
+    "ouros":0
+  },
+  {
+    "academia":"Equipe A",
+    "ano":2020,
+    "podios":5,
+    "ouros":1
+  },
+  {
+    "academia":"Equipe A",
+    "ano":2022,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Equipe A",
+    "ano":2023,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Equipe A",
+    "ano":2025,
+    "podios":11,
+    "ouros":5
+  },
+  {
+    "academia":"Equipe A",
+    "ano":2026,
+    "podios":15,
+    "ouros":5
+  },
+  {
+    "academia":"Equipe Behring",
+    "ano":2012,
+    "podios":6,
+    "ouros":2
+  },
+  {
+    "academia":"Equipe Behring",
+    "ano":2013,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Equipe Behring",
+    "ano":2014,
+    "podios":6,
+    "ouros":2
+  },
+  {
+    "academia":"Equipe Behring",
+    "ano":2015,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Equipe Behring",
+    "ano":2023,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Equipe Gavião JJ",
+    "ano":2013,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Equipe Jantara BJJ",
+    "ano":2026,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Fight Club MMA - Passo Fundo RS",
+    "ano":2026,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Garra Team",
+    "ano":2012,
+    "podios":5,
+    "ouros":1
+  },
+  {
+    "academia":"Garra Team",
+    "ano":2013,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Garra Team",
+    "ano":2014,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Garra Team",
+    "ano":2019,
+    "podios":2,
+    "ouros":1
+  },
+  {
+    "academia":"Garra Team",
+    "ano":2020,
+    "podios":5,
+    "ouros":2
+  },
+  {
+    "academia":"Garra Team",
+    "ano":2022,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Garra Team",
+    "ano":2023,
+    "podios":6,
+    "ouros":3
+  },
+  {
+    "academia":"Garra Team",
+    "ano":2024,
+    "podios":6,
+    "ouros":6
+  },
+  {
+    "academia":"Garra Team",
+    "ano":2025,
+    "podios":6,
+    "ouros":2
+  },
+  {
+    "academia":"Garra Team",
+    "ano":2026,
+    "podios":2,
+    "ouros":1
+  },
+  {
+    "academia":"Guetho Jiu-Jitsu",
+    "ano":2012,
+    "podios":18,
+    "ouros":8
+  },
+  {
+    "academia":"Guetho Jiu-Jitsu",
+    "ano":2013,
+    "podios":3,
+    "ouros":1
+  },
+  {
+    "academia":"Guetho Jiu-Jitsu",
+    "ano":2014,
+    "podios":20,
+    "ouros":6
+  },
+  {
+    "academia":"Guetho Jiu-Jitsu",
+    "ano":2015,
+    "podios":38,
+    "ouros":14
+  },
+  {
+    "academia":"Guetho Jiu-Jitsu",
+    "ano":2016,
+    "podios":9,
+    "ouros":4
+  },
+  {
+    "academia":"Guetho Jiu-Jitsu",
+    "ano":2023,
+    "podios":10,
+    "ouros":4
+  },
+  {
+    "academia":"Guigo BJJ",
+    "ano":2016,
+    "podios":2,
+    "ouros":2
+  },
+  {
+    "academia":"Guigo JJ",
+    "ano":2019,
+    "podios":3,
+    "ouros":1
+  },
+  {
+    "academia":"Guigo JJ",
+    "ano":2020,
+    "podios":14,
+    "ouros":6
+  },
+  {
+    "academia":"Guigo JJ",
+    "ano":2023,
+    "podios":6,
+    "ouros":0
+  },
+  {
+    "academia":"Guigo JJ",
+    "ano":2024,
+    "podios":2,
+    "ouros":2
+  },
+  {
+    "academia":"Haubert Team",
+    "ano":2020,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Haubert Team",
+    "ano":2023,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Haubert Team",
+    "ano":2024,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Iuri Team Porto Alegre",
+    "ano":2020,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Iuri Team Porto Alegre",
+    "ano":2022,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Izaguirre Jiu-Jitsu",
+    "ano":2024,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"JA Jiu-Jitsu",
+    "ano":2016,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"JA Jiu-Jitsu",
+    "ano":2019,
+    "podios":6,
+    "ouros":1
+  },
+  {
+    "academia":"JA Jiu-Jitsu",
+    "ano":2020,
+    "podios":8,
+    "ouros":1
+  },
+  {
+    "academia":"JA Jiu-Jitsu",
+    "ano":2022,
+    "podios":4,
+    "ouros":1
+  },
+  {
+    "academia":"JA Jiu-Jitsu",
+    "ano":2023,
+    "podios":3,
+    "ouros":2
+  },
+  {
+    "academia":"JA Jiu-Jitsu",
+    "ano":2024,
+    "podios":4,
+    "ouros":2
+  },
+  {
+    "academia":"JA Jiu-Jitsu",
+    "ano":2025,
+    "podios":5,
+    "ouros":1
+  },
+  {
+    "academia":"JA Jiu-Jitsu",
+    "ano":2026,
+    "podios":8,
+    "ouros":2
+  },
+  {
+    "academia":"Julio Secco",
+    "ano":2012,
+    "podios":3,
+    "ouros":1
+  },
+  {
+    "academia":"Julio Secco",
+    "ano":2014,
+    "podios":1,
+    "ouros":1
+  },
+  {
+    "academia":"Julio Secco",
+    "ano":2015,
+    "podios":4,
+    "ouros":3
+  },
+  {
+    "academia":"Julio Secco",
+    "ano":2016,
+    "podios":5,
+    "ouros":1
+  },
+  {
+    "academia":"Julio Secco",
+    "ano":2022,
+    "podios":8,
+    "ouros":2
+  },
+  {
+    "academia":"Julio Secco",
+    "ano":2023,
+    "podios":8,
+    "ouros":5
+  },
+  {
+    "academia":"Julio Secco",
+    "ano":2024,
+    "podios":14,
+    "ouros":3
+  },
+  {
+    "academia":"Julio Secco",
+    "ano":2025,
+    "podios":9,
+    "ouros":6
+  },
+  {
+    "academia":"Julio Secco",
+    "ano":2026,
+    "podios":7,
+    "ouros":1
+  },
+  {
+    "academia":"Kapincho Jiu-Jitsu",
+    "ano":2024,
+    "podios":2,
+    "ouros":1
+  },
+  {
+    "academia":"Kapincho Jiu-Jitsu",
+    "ano":2025,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Kapincho Jiu-Jitsu",
+    "ano":2026,
+    "podios":4,
+    "ouros":1
+  },
+  {
+    "academia":"Kulmann Jiu-Jitsu",
+    "ano":2025,
+    "podios":4,
+    "ouros":1
+  },
+  {
+    "academia":"Kulmann Jiu-Jitsu",
+    "ano":2026,
+    "podios":4,
+    "ouros":2
+  },
+  {
+    "academia":"Luciano Pinto Jiu-Jitsu",
+    "ano":2022,
+    "podios":2,
+    "ouros":1
+  },
+  {
+    "academia":"Luciano Pinto Jiu-Jitsu",
+    "ano":2023,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Luciano Pinto Jiu-Jitsu",
+    "ano":2024,
+    "podios":4,
+    "ouros":2
+  },
+  {
+    "academia":"Luciano Pinto Jiu-Jitsu",
+    "ano":2025,
+    "podios":2,
+    "ouros":1
+  },
+  {
+    "academia":"Luciano Pinto Jiu-Jitsu",
+    "ano":2026,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Overmatch BJJ",
+    "ano":2022,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Overmatch BJJ",
+    "ano":2024,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"RS",
+    "ano":2012,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Ratao Jiujitsu Internacional",
+    "ano":2025,
+    "podios":2,
+    "ouros":1
+  },
+  {
+    "academia":"Schubert Jiu-Jitsu",
+    "ano":2013,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Schubert Jiu-Jitsu",
+    "ano":2015,
+    "podios":4,
+    "ouros":0
+  },
+  {
+    "academia":"Schubert Jiu-Jitsu",
+    "ano":2016,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Scorpyon Jiu-Jitsu",
+    "ano":2013,
+    "podios":26,
+    "ouros":8
+  },
+  {
+    "academia":"Scorpyon Jiu-Jitsu",
+    "ano":2014,
+    "podios":7,
+    "ouros":3
+  },
+  {
+    "academia":"Scorpyon Jiu-Jitsu",
+    "ano":2015,
+    "podios":18,
+    "ouros":8
+  },
+  {
+    "academia":"Scorpyon Jiu-Jitsu",
+    "ano":2016,
+    "podios":10,
+    "ouros":4
+  },
+  {
+    "academia":"Scorpyon Jiu-Jitsu",
+    "ano":2019,
+    "podios":15,
+    "ouros":6
+  },
+  {
+    "academia":"Scorpyon Jiu-Jitsu",
+    "ano":2020,
+    "podios":11,
+    "ouros":4
+  },
+  {
+    "academia":"Scorpyon Jiu-Jitsu",
+    "ano":2022,
+    "podios":11,
+    "ouros":6
+  },
+  {
+    "academia":"Scorpyon Jiu-Jitsu",
+    "ano":2024,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Scorpyon Jiu-Jitsu",
+    "ano":2025,
+    "podios":9,
+    "ouros":5
+  },
+  {
+    "academia":"Scorpyon Jiu-Jitsu",
+    "ano":2026,
+    "podios":22,
+    "ouros":10
+  },
+  {
+    "academia":"Sul JJ Caxias do Sul",
+    "ano":2012,
+    "podios":8,
+    "ouros":2
+  },
+  {
+    "academia":"Sul JJ Caxias do Sul",
+    "ano":2014,
+    "podios":2,
+    "ouros":1
+  },
+  {
+    "academia":"Sul JJ Caxias do Sul",
+    "ano":2016,
+    "podios":3,
+    "ouros":2
+  },
+  {
+    "academia":"Sul Jiu-Jitsu",
+    "ano":2012,
+    "podios":8,
+    "ouros":5
+  },
+  {
+    "academia":"Sul Jiu-Jitsu",
+    "ano":2013,
+    "podios":22,
+    "ouros":10
+  },
+  {
+    "academia":"Sul Jiu-Jitsu",
+    "ano":2014,
+    "podios":12,
+    "ouros":2
+  },
+  {
+    "academia":"Sul Jiu-Jitsu",
+    "ano":2015,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Sul Jiu-Jitsu",
+    "ano":2025,
+    "podios":2,
+    "ouros":0
+  },
+  {
+    "academia":"Sul Jiu-Jitsu",
+    "ano":2026,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Team Carvalho",
+    "ano":2020,
+    "podios":1,
+    "ouros":0
+  },
+  {
+    "academia":"Virtue Brazilian Jiu-Jitsu",
+    "ano":2024,
+    "podios":2,
+    "ouros":1
+  },
+  {
+    "academia":"Virtue Brazilian Jiu-Jitsu",
+    "ano":2025,
+    "podios":2,
+    "ouros":1
+  },
+  {
+    "academia":"Virtue Brazilian Jiu-Jitsu",
+    "ano":2026,
+    "podios":2,
+    "ouros":1
+  },
+  {
+    "academia":"Zenith RS",
+    "ano":2019,
+    "podios":1,
+    "ouros":0
+  }
+]
