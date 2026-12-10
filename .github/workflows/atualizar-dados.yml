@@ -3,7 +3,8 @@ name: Atualizar dados
 # Recoleta tudo (CBJJ + circuito gaúcho), reclassifica as academias e regera data/gold/.
 # Se algo mudou, sobe uma branch e abre um PR para a dev com o resumo das mudanças. Se o repo não
 # permitir que o Actions crie PRs (Settings → Actions → General), abre uma issue com o link do PR.
-# Nova edição: adicione o ID em config/campeonatos.json e rode este workflow à mão.
+# Edição nova do Sul-Brasileiro: descobrir_edicoes.py acha o ID na página de resultados da CBJJ
+# e adiciona em config/campeonatos.json, que vai junto no mesmo PR.
 
 on:
   schedule:
@@ -41,6 +42,9 @@ jobs:
           python -m venv .venv
           .venv/bin/pip install -r requirements.txt
 
+      - name: Descobrir edições novas
+        run: .venv/bin/python descobrir_edicoes.py
+
       - name: Coletar resultados da CBJJ
         run: .venv/bin/python parser.py
 
@@ -57,7 +61,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- data/)" ]; then
+          if [ -z "$(git status --porcelain -- data/ config/campeonatos.json)" ]; then
             echo "Os dados não mudaram. Nada a fazer." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
@@ -69,7 +73,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add data/
+          git add data/ config/campeonatos.json
 
           {
             echo "Atualização automática gerada pelo workflow **Atualizar dados**."

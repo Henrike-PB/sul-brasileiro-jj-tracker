@@ -53,6 +53,7 @@ flowchart LR
 
 | Etapa | Script | O que faz |
 | --- | --- | --- |
+| Edições | `descobrir_edicoes.py` | Lê a página pública de resultados da CBJJ e adiciona em `config/campeonatos.json` o ID de cada edição nova do Sul-Brasileiro. Nunca troca um ano que já está no config. |
 | Coleta | `parser.py` | Classe `SulBrasileiroCollector`. Lê os IDs de `config/campeonatos.json`, baixa o HTML de cada edição e extrai o ranking de academias e os pódios por categoria. Salva Parquet particionado por ano. |
 | Segunda fonte | `soucompetidor.py` | Classe `RankingEquipesCollector`. Coleta os rankings anuais **por equipe** da FJJ-RS (2019–2026), do Pro RS (2025–2026) e da Copa Sul - RS, listados em `config/rankings_rs.json`. Lê só nome de equipe e medalhas, nunca dados de atletas. |
 | Classificação | `classificar_academias.py` | Cruza os nomes das duas fontes e classifica cada academia como **RS**, **rede**, **fora** ou **incerta**, gravando o motivo de cada decisão. |
@@ -132,8 +133,11 @@ por categoria antes e depois, academias que mudaram de categoria e academias nov
 permitir que o Actions crie PRs, ele abre uma issue com esse resumo e o link para abrir o PR.
 Quando os dados chegam à `main`, o site é publicado de novo.
 
-- **Nova edição do Sul-Brasileiro:** adicione o ID em `config/campeonatos.json` (é o número em
-  `cbjj.com.br/events/{id}/results`) e rode o workflow.
+- **Nova edição do Sul-Brasileiro:** o workflow roda antes o
+  [`descobrir_edicoes.py`](descobrir_edicoes.py), que lê a página pública de resultados da CBJJ
+  (`cbjj.com.br/events/results`), acha o ID da edição nova e adiciona em `config/campeonatos.json`.
+  A edição entra no mesmo PR dos dados, assim que o resultado for publicado. Um ano que já está no
+  config nunca é trocado: se o ID do site divergir, o script só avisa.
 - **Nova temporada do circuito gaúcho:** adicione o ranking em `config/rankings_rs.json`.
 - Se alguma edição ou ranking falhar na coleta, o workflow para com erro e nenhum PR é aberto.
   Assim, uma falha de rede não vira mudança de classificação.
@@ -150,7 +154,3 @@ Quando os dados chegam à `main`, o site é publicado de novo.
 ## Stack
 
 Python · requests · BeautifulSoup · pandas · Parquet (pyarrow) · DuckDB · HTML/CSS/JS + SVG · GitHub Actions + Pages
-
-## Próximos passos
-
-- Descobrir sozinho o ID de uma edição nova, sem precisar editar `config/campeonatos.json`.
