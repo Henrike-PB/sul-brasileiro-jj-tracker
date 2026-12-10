@@ -6,6 +6,7 @@ Usado pelo workflow de atualização para montar a descrição do PR, mas també
 """
 
 import io
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -15,6 +16,16 @@ import pandas as pd
 PASTA = Path(__file__).parent
 ARQUIVO = "data/dim_academia.csv"
 LIMITE_LINHAS = 30
+
+
+def edicoes_novas(ref):
+    """Anos que entraram em config/campeonatos.json desde o ref."""
+    antes = subprocess.run(
+        ["git", "show", f"{ref}:config/campeonatos.json"], cwd=PASTA, capture_output=True, text=True, check=True
+    ).stdout
+    depois = (PASTA / "config" / "campeonatos.json").read_text(encoding="utf-8")
+    antes, depois = json.loads(antes), json.loads(depois)
+    return {ano: depois[ano] for ano in sorted(depois) if ano not in antes}
 
 
 def ler_versao(ref):
@@ -46,7 +57,13 @@ def resumir(ref="HEAD"):
     mudaram = juntas[juntas["categoria_antes"].notna() & (juntas["categoria"] != juntas["categoria_antes"])]
     novas = juntas[juntas["categoria_antes"].isna()]
 
-    partes = ["### Pódios por categoria", tabela(por_categoria, ["categoria", "antes", "depois"])]
+    partes = []
+    novas_edicoes = edicoes_novas(ref)
+    if novas_edicoes:
+        linhas = [f"- **{ano}**: ID {champ_id} (https://cbjj.com.br/events/{champ_id}/results)"
+                  for ano, champ_id in novas_edicoes.items()]
+        partes += ["### Edições novas", "\n".join(linhas)]
+    partes += ["### Pódios por categoria", tabela(por_categoria, ["categoria", "antes", "depois"])]
     if len(mudaram):
         partes += ["### Academias que mudaram de categoria",
                    tabela(mudaram, ["academia", "podios", "categoria_antes", "categoria", "motivo"])]
